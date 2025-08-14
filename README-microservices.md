@@ -104,16 +104,20 @@ curl http://localhost:8002/health
   - Ticker extraction and analysis
   - Anomaly spike detection
 
-### 🔄 Ready to Build
+- **TFT Predictor Service** (Port 8003)
+  - GPU-optimized prediction service
+  - Real-time TFT inference
+  - Automated retraining and versioning
 
-Use the advanced Copilot prompts from `advanced_copilot_prompts.py`:
+- **Trading Engine Service** (Port 8004)
+  - Institutional-grade order execution
+  - Multi-broker integration
+  - Advanced risk controls
 
-```python
-# Copy any prompt and let Copilot generate the service
-create_microservice_tft_predictor()      # → services/tft-predictor/main.py
-create_microservice_trading_engine()     # → services/trading-engine/main.py  
-create_microservice_orchestrator()       # → services/orchestrator/main.py
-```
+- **Orchestrator Service** (Port 8000)
+  - Central coordination of microservices
+  - Event-driven orchestration with saga pattern
+  - Service discovery and health monitoring
 
 ## 🐳 Development Setup
 
@@ -168,25 +172,13 @@ kubectl get hpa  # Horizontal Pod Autoscalers
 
 ## 💡 Next Steps
 
-1. **Complete the remaining services** using Copilot prompts:
-   ```bash
-   # Generate TFT Predictor service
-   # Copy: create_microservice_tft_predictor() → services/tft-predictor/main.py
-   
-   # Generate Trading Engine service  
-   # Copy: create_microservice_trading_engine() → services/trading-engine/main.py
-   
-   # Generate Orchestrator service
-   # Copy: create_microservice_orchestrator() → services/orchestrator/main.py
-   ```
-
-2. **Set up your API keys** in `.env` file:
+1. **Set up your API keys** in the `.env` file:
    ```bash
    cp .env.example .env
    # Edit with your Polygon, Reddit, Alpaca keys
    ```
 
-3. **Start the system**:
+2. **Start the system**:
    ```bash
    docker-compose up -d
    ```
@@ -209,12 +201,25 @@ TFT/
 │   │   ├── Dockerfile         # Production container
 │   │   └── requirements.txt   # Python dependencies
 │   │
-│   ├── sentiment-engine/       # ✅ GPU-accelerated sentiment analysis  
+│   ├── sentiment-engine/       # ✅ GPU-accelerated sentiment analysis
 │   │   ├── main.py            # Transformer models + momentum calculation
 │   │   ├── Dockerfile         # GPU-enabled container
 │   │   └── requirements.txt   # PyTorch + transformers
 │   │
-│   └── [tft-predictor, trading-engine, orchestrator]  # 🔄 Ready for Copilot
+│   ├── tft-predictor/          # ✅ GPU-optimized TFT prediction service
+│   │   ├── main.py            # Real-time inference and model management
+│   │   ├── Dockerfile         # Production container
+│   │   └── requirements.txt   # TensorFlow + MLflow
+│   │
+│   ├── trading-engine/         # ✅ Institutional-grade order execution
+│   │   ├── main.py            # Alpaca integration and risk management
+│   │   ├── Dockerfile         # Production container
+│   │   └── requirements.txt   # Alpaca SDK + SQLAlchemy
+│   │
+│   └── orchestrator/           # ✅ Central workflow and service coordination
+│       ├── main.py            # Saga pattern implementation and health checks
+│       ├── Dockerfile         # Production container
+│       └── requirements.txt   # FastAPI + Kafka
 │
 ├── k8s/
 │   └── microservices-deployment.yaml  # ✅ Production K8s manifests
